@@ -24,6 +24,30 @@
           "value": "本题考察迭代左差分集的增长如何约束由右平移构成的极大填充的大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The union begins at stage one and the nonstabilization test begins at stage zero. Every positive iterate of the empty set is empty, so the cover forces nonemptiness.",
+        "correspondence": {
+          "conclusion": "The supremum and infimum of the cardinalities of right subfactors both equal ℵ₀.",
+          "correspondence": "Set.univ equates the positive union to the whole group. No consecutive equality is exactly infinite left difference length. Injective multiplication and inclusion maximality form the right-subfactor predicate. Taking both extrema implements the source's right index equality.",
+          "definitions": "The left difference is D⁻¹D, the recursion starts at A, and its positive union is Dif∞. A right subfactor is an inclusion-maximal direct right subset.",
+          "hypotheses": "G is countably infinite. The positive stages exhaust it and no consecutive stages agree. Explicit nonemptiness follows from exhaustiveness.",
+          "reviewer": "site-review-ZZHGYUXRI6fAgMjGsMqNl4gpN-rXTtFpoywSxjYShgw",
+          "scope": "Forward implication of (g2) under (g). The converse, finite-length (g1), extra generating-length condition (g3), and the RSFA hypothesis of Question 2.15 are distinct statements.",
+          "source_statement": "Hooshmand, Subindices and subfactors of infinite groups and numbers, arXiv:2604.08724v1, §1.4(g) and forward part of (g2), printed p. 9."
+        },
+        "dependencies": "Pages 1–2 define direct products, differences and length. Page 4 defines the right subindices and common right index. The later Lean proof uses the finite-cover obstruction and existence of maximal direct subsets.",
+        "domains": "Arbitrary universe-polymorphic countably infinite groups and arbitrary subsets. The order of multiplication is retained throughout.",
+        "evidence": {
+          "audit_sha256": "2e0b2c8bce4d2c58e3eb7020cdcbccb8fb60d1a7df61ef927c3d27fe9677858a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1ed33f1317059a6bed3822a5e8dedaad3aba5625cfd8d0bf4a030a6ab970f99"
+        },
+        "nonvacuity": "In the additive integers, A = {0,1} has first difference [−1,1]. Subsequent positive iterates double the radius. The tower is strictly increasing with union ℤ and stage zero differs from stage one.",
+        "preparer": "site-publication-db3edb1c191f663f49b9e52ee7784d9a383d7800",
+        "reviewer": "site-review-ZZHGYUXRI6fAgMjGsMqNl4gpN-rXTtFpoywSxjYShgw",
+        "source_sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f",
+        "target_digest": "959569fb359edc98583841c377889ce49035e0b09ea0abeb7976a37f130db518"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "db3edb1c191f663f49b9e52ee7784d9a383d7800",
         "sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "959569fb359edc98583841c377889ce49035e0b09ea0abeb7976a37f130db518"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group, finite groups and uncountable groups lie outside the countably infinite hypothesis. The target allows subsets containing the identity and subsets omitting it.",
+      "clause": "countable-group",
+      "conclusion": "The group and subset are those whose right subindices are taken.",
+      "definitions": "Countable and Infinite together say that the carrier has cardinality ℵ₀. Set G represents arbitrary subsets of that carrier.",
+      "dependencies": "Mathlib supplies Group, Countable, Infinite and Set.Nonempty.",
+      "hypotheses": "The carrier can be noncommutative. The nonempty condition also follows from the positive cover because the iterates of the empty set are empty.",
+      "nonvacuity": "Take the additive integers and A = {0, 1}, interpreting additive notation multiplicatively in Lean. Its positive iterates are the integer intervals of radii 2^(n−1), with strict growth and union ℤ.",
+      "quantifiers": "For each universe the target ranges over all groups of countably infinite cardinality and all subsets.",
+      "scope_and_credit": "Hooshmand's §1.4(g2) specifies the countably infinite group, and the parent (g) supplies A and the cover.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is A. Only the positive stages are necessarily nested and symmetric when A is nonempty.",
+      "clause": "left-difference-iteration",
+      "conclusion": "The recursion defines the tower used by both the coverage and the inequality assumptions.",
+      "definitions": "The zeroth stage is A and the successor collects x⁻¹y for x and y in the preceding stage.",
+      "dependencies": "Mathlib's pointwise inverse and set product supply the set operations.",
+      "hypotheses": "Both elements come from the same stage. Inversion comes before right multiplication.",
+      "nonvacuity": "Every positive stage then contains the identity, by taking x = y.",
+      "quantifiers": "The recursion defines D_n for each natural n.",
+      "scope_and_credit": "Hooshmand defines the left difference on p. 1 and sets Dif⁰(A) = A on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage one is included. Stage zero plays no role in the union.",
+      "clause": "positive-union",
+      "conclusion": "The cover is an input to the implication.",
+      "definitions": "The displayed comprehension expresses union membership and equality with Set.univ expresses exhaustiveness.",
+      "dependencies": "The comprehension uses the recursive iterate and Set.univ.",
+      "hypotheses": "This is the premise of (g), carried into the forward direction of (g2).",
+      "nonvacuity": "The integer interval example covers because every integer has finite absolute value and the radii are unbounded.",
+      "quantifiers": "Each g of the whole group belongs to some positive stage, with the stage allowed to depend on g.",
+      "scope_and_credit": "The definition of Dif∞ on pp. 1–2 and §1.4(g) on p. 9 both use that union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 check compares A with A⁻¹A without assuming inclusion.",
+      "clause": "infinite-length",
+      "conclusion": "The antecedent of the forward implication contains both exhaustiveness and infinite length.",
+      "definitions": "The source defines finite length by the least nonnegative equality index. The universal inequality says that it does not exist.",
+      "dependencies": "Uses natural numbers and inequality of sets.",
+      "hypotheses": "The hypothesis applies to the same left-difference tower as the cover.",
+      "nonvacuity": "For A = {0, 1} in ℤ, the first stage adds −1 and each positive radius then doubles.",
+      "quantifiers": "The inequality is required at each finite n, beginning with zero.",
+      "scope_and_credit": "Hooshmand p. 2 gives the definition. The finite-length antecedent of (g1) belongs to its own target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A direct empty B is an admissible starting subset for extension to a maximal B.",
+      "clause": "maximal-direct-right-subfactor",
+      "conclusion": "The spectrum collects cardinalities of precisely these right subfactors.",
+      "definitions": "Function.Injective on the product of subtypes formulates uniqueness of the representation a b. The converse inclusion gives maximality.",
+      "dependencies": "The target uses Function.Injective and subset inclusion. The pinned proof establishes existence and uses the maximal-cover criterion.",
+      "hypotheses": "The first input lies in A and the second in B, in that order.",
+      "nonvacuity": "Chain unions preserve directness, which gives a right subfactor by Zorn's lemma.",
+      "quantifiers": "Maximality applies against every superset C on which multiplication stays injective.",
+      "scope_and_credit": "Hooshmand p. 1 defines direct products and right subfactors and gives the criterion in Equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The spectrum is nonempty by Zorn's lemma and bounded above by the countable carrier. Finiteness of a maximal B would force the tower to stabilize.",
+      "clause": "right-subindices",
+      "conclusion": "The two equalities give a common right index ℵ₀ by Definition 1.2.",
+      "definitions": "Cardinal.mk B is the cardinality of the subtype B. The supremum and infimum of these cardinals are the right upper and lower subindices.",
+      "dependencies": "Uses Mathlib Cardinal and the upstream singleton spectrum proof for attainment.",
+      "hypotheses": "The spectrum uses all inclusion-maximal direct right subsets.",
+      "nonvacuity": "The pinned theorem obtains the attained singleton spectrum in addition to the two equalities.",
+      "quantifiers": "The conjunction must hold under the listed premises for every admissible G and A.",
+      "scope_and_credit": "Hooshmand §1.2 defines the subindices and §1.4(g2) asks the forward implication. The rational-plane witness for (g1) also refutes the separate converse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1ed33f1317059a6bed3822a5e8dedaad3aba5625cfd8d0bf4a030a6ab970f99",
+  "repository": "lean4human/L4H-20261208-082012-55FA-HooshmandG2ForwardInfiniteLeftDifferenceLength",
+  "reviewer_operation": "site-review-ZZHGYUXRI6fAgMjGsMqNl4gpN-rXTtFpoywSxjYShgw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and submitted Chinese text match the p. 9 forward implication of (g2) under (g). The positive cover and the nonnegative stabilization test are distinct conditions as on pp. 1–2. Nonemptiness is a consequence of the cover. The use of a maximal direct right subset and the two cardinal extrema agrees with pp. 1 and 4. In v1 the question is marked open. Proposition 2.18(c) and Corollary 2.21 give the result under a non-right-syndeticity premise. The later Lean proof supplies the missing finite-cover argument and proves both extrema with attainment.",
+  "source_digest": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f",
+  "target_id": "proposition"
+}
