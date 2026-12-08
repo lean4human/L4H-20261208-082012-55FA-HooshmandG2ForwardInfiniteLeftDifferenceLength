@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082012-55FA-HooshmandG2ForwardInfiniteLeftDifferenceLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under these hypotheses, must the upper and lower right subindices of $A$ both equal $\\aleph_0$, so that the common right index is $\\aleph_0$?\n\nA right subfactor for $A$ is an inclusion-maximal subset $B\\subseteq G$ such that the map $A\\times B\\to G$, $(a,b)\\mapsto ab$, is injective. With $S=\\{|B|: B\\text{ is a right subfactor for }A\\}$, the upper right subindex is $\\sup S$ and the lower right subindex is $\\inf S$.",
+          "title": "Forward implication of Hooshmand’s §1.4(g2) on infinite left difference length",
+          "value": "The question connects the growth of iterated left difference sets to the sizes of maximal packings by right translates."
+        },
+        "zh": {
+          "statement": "在这些假设下，$A$ 的右上子指标和右下子指标是否都等于 $\\aleph_0$，从而其共同的右指标为 $\\aleph_0$？\n\n若映射 $A\\times B\\to G$、$(a,b)\\mapsto ab$ 为单射，且 $B\\subseteq G$ 在满足此性质的子集中按包含关系极大，则称 $B$ 为 $A$ 的右子因子。记 $S=\\{|B|: B\\text{ 是 }A\\text{ 的右子因子}\\}$，则右上子指标为 $\\sup S$，右下子指标为 $\\inf S$。",
+          "title": "Hooshmand 第 1.4 节 (g2) 关于无限左差分长度的正向命题",
+          "value": "本题考察迭代左差分集的增长如何约束由右平移构成的极大填充的大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, §1.4(g2), forward implication under (g), p. 9. Definitions of left difference length and right subindices on pp. 1–4.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand poses (g2) in §1.4 and proves in Proposition 2.18(c) that a non-right-syndetic left difference set gives right index ℵ₀ in a countably infinite group. At TrureTuring revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, HooshmandG2Forward.result proves the finite-cover obstruction through the difference iterates and establishes the attained singleton spectrum and both right subindices.",
+        "revision": "db3edb1c191f663f49b9e52ee7784d9a383d7800",
+        "sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f"
+      },
+      "state": "preparing",
+      "target_digest": "959569fb359edc98583841c377889ce49035e0b09ea0abeb7976a37f130db518"
+    }
+  }
 }
