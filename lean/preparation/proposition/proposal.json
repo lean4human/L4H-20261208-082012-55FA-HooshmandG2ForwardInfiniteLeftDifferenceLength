@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a countably infinite group and $A\\subseteq G$ a nonempty subset.",
+      "id": "countable-group",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Countable G] [Infinite G] (A : Set G),\n    A.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D_0=A$ and $D_{n+1}=D_n^{-1}D_n$ for $n\\ge 0$.",
+      "id": "left-difference-iteration",
+      "lean_fragment": "Nat.rec A (fun _ D => D⁻¹ * D) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\bigcup_{n\\ge 1}D_n=G$",
+      "id": "positive-union",
+      "lean_fragment": "{g | ∃ n : ℕ, 0 < n ∧ g ∈ HooshmandG2.iter A n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the left $\\infty$-difference length of $A$ is infinite, meaning $D_n\\ne D_{n+1}$ for every $n\\ge 0$.",
+      "id": "infinite-length",
+      "lean_fragment": "(∀ n : ℕ, HooshmandG2.iter A n ≠ HooshmandG2.iter A (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A right subfactor for $A$ is an inclusion-maximal subset $B\\subseteq G$ such that the map $A\\times B\\to G$, $(a,b)\\mapsto ab$, is injective.",
+      "id": "maximal-direct-right-subfactor",
+      "lean_fragment": "HooshmandG2.direct A B ∧ ∀ C : Set G, B ⊆ C → HooshmandG2.direct A C → C ⊆ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must the upper and lower right subindices of $A$ both equal $\\aleph_0$, so that the common right index is $\\aleph_0$?",
+      "id": "right-subindices",
+      "lean_fragment": "sSup (HooshmandG2.spectrum A) = Cardinal.aleph0 ∧\n    sInf (HooshmandG2.spectrum A) = Cardinal.aleph0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db3edb1c191f663f49b9e52ee7784d9a383d7800",
+  "reading": {
+    "en": {
+      "contribution": "The target states the forward implication of §1.4(g2), with the parent clause's positive-iterate cover and both right subindices specified by their cardinal spectrum.",
+      "credit": "Mohammad Hadi Hooshmand poses the question in arXiv:2604.08724v1, dated 9 April 2026. His Proposition 2.18(c) gives the countable consequence of non-right-syndeticity. The fixed later TrureTuring theorem proves the forward implication and attainment. The verified date is this source's date.",
+      "motivation": "Hooshmand relates growth of left differences to the size of maximal families of disjoint right translates of A.",
+      "statement": "Under these hypotheses, must the upper and lower right subindices of $A$ both equal $\\aleph_0$, so that the common right index is $\\aleph_0$?\n\nA right subfactor for $A$ is an inclusion-maximal subset $B\\subseteq G$ such that the map $A\\times B\\to G$, $(a,b)\\mapsto ab$, is injective. With $S=\\{|B|: B\\text{ is a right subfactor for }A\\}$, the upper right subindex is $\\sup S$ and the lower right subindex is $\\inf S$.",
+      "title": "Forward implication of Hooshmand’s §1.4(g2) on infinite left difference length"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化第 1.4 节 (g2) 的正向命题，保留母问题对正次迭代并集的要求，并用右子因子的基数集合定义两个右子指标。",
+      "credit": "Mohammad Hadi Hooshmand 在 2026 年 4 月 9 日的 arXiv:2604.08724v1 提出此问。其命题 2.18(c) 给出非右相对稠密时的可数情形结论。TrureTuring 的固定 Lean 声明证明了正向命题及指标的达到性。这里采用可核验的原文年份。",
+      "motivation": "Hooshmand 询问左差分集的增长如何约束由 A 的两两不交右平移构成的极大家族的大小。",
+      "statement": "在这些假设下，$A$ 的右上子指标和右下子指标是否都等于 $\\aleph_0$，从而其共同的右指标为 $\\aleph_0$？\n\n若映射 $A\\times B\\to G$、$(a,b)\\mapsto ab$ 为单射，且 $B\\subseteq G$ 在满足此性质的子集中按包含关系极大，则称 $B$ 为 $A$ 的右子因子。记 $S=\\{|B|: B\\text{ 是 }A\\text{ 的右子因子}\\}$，则右上子指标为 $\\sup S$，右下子指标为 $\\inf S$。",
+      "title": "Hooshmand 第 1.4 节 (g2) 关于无限左差分长度的正向命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082012-55FA-HooshmandG2ForwardInfiniteLeftDifferenceLength",
+  "review_scope": {
+    "boundary_cases": "The union begins at stage one and the nonstabilization test begins at stage zero. Every positive iterate of the empty set is empty, so the cover forces nonemptiness.",
+    "correspondence": {
+      "conclusion": "The supremum and infimum of the cardinalities of right subfactors both equal ℵ₀.",
+      "correspondence": "Set.univ equates the positive union to the whole group. No consecutive equality is exactly infinite left difference length. Injective multiplication and inclusion maximality form the right-subfactor predicate. Taking both extrema implements the source's right index equality.",
+      "definitions": "The left difference is D⁻¹D, the recursion starts at A, and its positive union is Dif∞. A right subfactor is an inclusion-maximal direct right subset.",
+      "hypotheses": "G is countably infinite. The positive stages exhaust it and no consecutive stages agree. Explicit nonemptiness follows from exhaustiveness.",
+      "reviewer": "site-review-ZZHGYUXRI6fAgMjGsMqNl4gpN-rXTtFpoywSxjYShgw",
+      "scope": "Forward implication of (g2) under (g). The converse, finite-length (g1), extra generating-length condition (g3), and the RSFA hypothesis of Question 2.15 are distinct statements.",
+      "source_statement": "Hooshmand, Subindices and subfactors of infinite groups and numbers, arXiv:2604.08724v1, §1.4(g) and forward part of (g2), printed p. 9."
+    },
+    "dependencies": "Pages 1–2 define direct products, differences and length. Page 4 defines the right subindices and common right index. The later Lean proof uses the finite-cover obstruction and existence of maximal direct subsets.",
+    "domains": "Arbitrary universe-polymorphic countably infinite groups and arbitrary subsets. The order of multiplication is retained throughout.",
+    "nonvacuity": "In the additive integers, A = {0,1} has first difference [−1,1]. Subsequent positive iterates double the radius. The tower is strictly increasing with union ℤ and stage zero differs from stage one.",
+    "preparer": "site-publication-db3edb1c191f663f49b9e52ee7784d9a383d7800",
+    "reviewer": "site-review-ZZHGYUXRI6fAgMjGsMqNl4gpN-rXTtFpoywSxjYShgw",
+    "source_sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f",
+    "target_digest": "959569fb359edc98583841c377889ce49035e0b09ea0abeb7976a37f130db518"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, §1.4(g2), forward implication under (g), p. 9. Definitions of left difference length and right subindices on pp. 1–4.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand poses (g2) in §1.4 and proves in Proposition 2.18(c) that a non-right-syndetic left difference set gives right index ℵ₀ in a countably infinite group. At TrureTuring revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, HooshmandG2Forward.result proves the finite-cover obstruction through the difference iterates and establishes the attained singleton spectrum and both right subindices.",
+    "revision": "db3edb1c191f663f49b9e52ee7784d9a383d7800",
+    "sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f"
+  },
+  "source_digest": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f",
+  "sources": {
+    "README.md": {
+      "sha256": "5703781be571436331370f12b7c9ea763e04f4fc2403eb1c5f34325cf5b2537f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Basic.Countable.Defs\nimport Mathlib.SetTheory.Cardinal.Order\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- The zeroth iterate is A. Each successor takes the left difference set. -/\ndef HooshmandG2.iter {G : Type u} [Group G] (A : Set G) (n : ℕ) : Set G :=\n  Nat.rec A (fun _ D => D⁻¹ * D) n\n\n/-- The union of the strictly positive left difference iterates. -/\ndef HooshmandG2.positiveUnion {G : Type u} [Group G] (A : Set G) : Set G :=\n  {g | ∃ n : ℕ, 0 < n ∧ g ∈ HooshmandG2.iter A n}\n\n/-- Multiplication on A × B has unique representations. -/\ndef HooshmandG2.direct {G : Type u} [Group G] (A B : Set G) : Prop :=\n  Function.Injective (fun p : A × B => (p.1 : G) * (p.2 : G))\n\n/-- A right subfactor is inclusion-maximal among subsets with direct product. -/\ndef HooshmandG2.rightSubfactor {G : Type u} [Group G] (A B : Set G) : Prop :=\n  HooshmandG2.direct A B ∧ ∀ C : Set G, B ⊆ C → HooshmandG2.direct A C → C ⊆ B\n\n/-- The cardinalities of all right subfactors of A. -/\ndef HooshmandG2.spectrum {G : Type u} [Group G] (A : Set G) : Set Cardinal.{u} :=\n  {c | ∃ B : Set G, HooshmandG2.rightSubfactor A B ∧ Cardinal.mk B = c}\n\n/-- Hooshmand, arXiv:2604.08724v1, §1.4(g2), forward implication. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Countable G] [Infinite G] (A : Set G),\n    A.Nonempty → HooshmandG2.positiveUnion A = Set.univ →\n    (∀ n : ℕ, HooshmandG2.iter A n ≠ HooshmandG2.iter A (n + 1)) →\n    sSup (HooshmandG2.spectrum A) = Cardinal.aleph0 ∧\n    sInf (HooshmandG2.spectrum A) = Cardinal.aleph0\n",
+    "state": "preparing",
+    "target_digest": "959569fb359edc98583841c377889ce49035e0b09ea0abeb7976a37f130db518"
+  },
+  "target_id": "proposition"
+}
